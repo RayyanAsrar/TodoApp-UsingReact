@@ -1,11 +1,12 @@
 import TodoItem from "./TodoItem"
 
-function TodoList() {
+function TodoList({todos}) {
   return (
-    <ul className="space-y-2">
-         <TodoItem text="Sample Task 1" /> 
-         <TodoItem text="Sample Task 2" />
-        </ul>
+    <ul className="list-disc pl-5 space-y-2">
+      {todos.slice().reverse().map((todo, index) => (
+        <TodoItem key={index} text={todo} />
+      ))}
+    </ul>
   )
 }
 

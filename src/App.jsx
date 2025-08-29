@@ -16,10 +16,10 @@ function App() {
 
   return (
     <>
-       <div className="p-6 max-w-md mx-auto">
+      <div className="p-6 max-w-md mx-auto">
       <Header />
-      <TodoInput />
-      <TodoList />
+      <TodoInput onAddTodo={addTodo} />
+      <TodoList todos={todos} />
     </div>
      
     </>
