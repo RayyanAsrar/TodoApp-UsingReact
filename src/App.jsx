@@ -1,28 +1,34 @@
-import { useState } from 'react'
-import   Header from './Components/Header'
-import   TodoInput from './Components/TodoInput'
-import   TodoList from './Components/TodoList'
-import   TodoItem from './Components/TodoItem'
-
+import { useState } from "react"
+import Header from "./components/Header"
+import TodoInput from "./components/TodoInput"
+import TodoList from "./components/TodoList"
 
 function App() {
-  let [todos, setTodos] = useState([])
+  const [todos, setTodos] = useState([])
 
-  const addTodo = (newTodo) => { 
-    if(newTodo.trim() == "") return;
-    setTodos([...todos,newTodo])
+  const addTodo = (newTodo) => {
+    if (newTodo.trim() === "") return
+    setTodos([...todos, newTodo])
   }
-  
+  const editTodo = (indexToEdit, newText) => {
+  setTodos(
+    todos.map((todo, index) =>
+      index === indexToEdit ? newText : todo
+    )
+  )
+}
+
+
+  const deleteTodo = (indexToDelete) => {
+    setTodos(todos.filter((_, index) => index !== indexToDelete))
+  }
 
   return (
-    <>
-      <div className="p-6 max-w-md mx-auto">
+    <div className="p-6 max-w-md mx-auto">
       <Header />
       <TodoInput onAddTodo={addTodo} />
-      <TodoList todos={todos} />
+      <TodoList todos={todos} onDeleteTodo={deleteTodo}  onEditTodo={editTodo} />
     </div>
-     
-    </>
   )
 }
 
