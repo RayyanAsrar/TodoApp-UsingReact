@@ -7,7 +7,7 @@ function TodoList({ todos, onDeleteTodo , onEditTodo}) {
         <TodoItem
           key={index}
           text={todo}
-          onDelete={() => onDeleteTodo(todos.length - 1 - index)} // adjust for reverse
+          onDelete={() => onDeleteTodo(todos.length - 1 - index)} 
           onEdit={(newText) => onEditTodo(todos.length - 1 - index, newText)}
         />
       ))}
